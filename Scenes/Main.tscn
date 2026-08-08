@@ -1,0 +1,238 @@
+[gd_scene format=3 uid="uid://c7m2a8lap1q4x"]
+
+[ext_resource type="Script" uid="uid://dfk113p2fov30" path="res://Scripts/Main.gd" id="1_main_script"]
+
+[node name="Main" type="Control" unique_id=1525767893]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1726654490]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0705882, 0.0901961, 0.133333, 1)
+
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=990431384]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="MainVBox" type="VBoxContainer" parent="MainMargin" unique_id=125448395]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopAppBar" type="PanelContainer" parent="MainMargin/MainVBox" unique_id=1619269135]
+layout_mode = 2
+
+[node name="BarMargin" type="MarginContainer" parent="MainMargin/MainVBox/TopAppBar" unique_id=1930416245]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="BarHBox" type="HBoxContainer" parent="MainMargin/MainVBox/TopAppBar/BarMargin" unique_id=440230604]
+layout_mode = 2
+
+[node name="AppTitleLabel" type="Label" parent="MainMargin/MainVBox/TopAppBar/BarMargin/BarHBox" unique_id=367136642]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "AI Interpreter"
+
+[node name="Spacer" type="Control" parent="MainMargin/MainVBox/TopAppBar/BarMargin/BarHBox" unique_id=951860641]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HistoryButton" type="Button" parent="MainMargin/MainVBox/TopAppBar/BarMargin/BarHBox" unique_id=1539260241]
+custom_minimum_size = Vector2(160, 36)
+layout_mode = 2
+text = "📜 Conversation History"
+
+[node name="SettingsButton" type="Button" parent="MainMargin/MainVBox/TopAppBar/BarMargin/BarHBox" unique_id=2137326280]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+text = "⚙️ Settings"
+
+[node name="LanguageBar" type="PanelContainer" parent="MainMargin/MainVBox" unique_id=1029008880]
+layout_mode = 2
+
+[node name="LangMargin" type="MarginContainer" parent="MainMargin/MainVBox/LanguageBar" unique_id=253101883]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="LangHBox" type="HBoxContainer" parent="MainMargin/MainVBox/LanguageBar/LangMargin" unique_id=1742656104]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="SourceVBox" type="VBoxContainer" parent="MainMargin/MainVBox/LanguageBar/LangMargin/LangHBox" unique_id=1525286230]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SourceLabel" type="Label" parent="MainMargin/MainVBox/LanguageBar/LangMargin/LangHBox/SourceVBox" unique_id=1773182377]
+layout_mode = 2
+text = "Source Language"
+
+[node name="SourceLanguageOption" type="OptionButton" parent="MainMargin/MainVBox/LanguageBar/LangMargin/LangHBox/SourceVBox" unique_id=20300263]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+selected = 0
+item_count = 6
+popup/item_0/text = "Auto Detect"
+popup/item_0/id = 0
+popup/item_1/text = "English (US)"
+popup/item_1/id = 1
+popup/item_2/text = "Spanish"
+popup/item_2/id = 2
+popup/item_3/text = "French"
+popup/item_3/id = 3
+popup/item_4/text = "German"
+popup/item_4/id = 4
+popup/item_5/text = "Japanese"
+popup/item_5/id = 5
+
+[node name="SwapButton" type="Button" parent="MainMargin/MainVBox/LanguageBar/LangMargin/LangHBox" unique_id=126209446]
+custom_minimum_size = Vector2(44, 40)
+layout_mode = 2
+size_flags_vertical = 8
+text = "⇄"
+
+[node name="TargetVBox" type="VBoxContainer" parent="MainMargin/MainVBox/LanguageBar/LangMargin/LangHBox" unique_id=720777062]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TargetLabel" type="Label" parent="MainMargin/MainVBox/LanguageBar/LangMargin/LangHBox/TargetVBox" unique_id=555056867]
+layout_mode = 2
+text = "Target Language"
+
+[node name="TargetLanguageOption" type="OptionButton" parent="MainMargin/MainVBox/LanguageBar/LangMargin/LangHBox/TargetVBox" unique_id=1903608577]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+selected = 0
+item_count = 5
+popup/item_0/text = "Spanish"
+popup/item_0/id = 0
+popup/item_1/text = "English (US)"
+popup/item_1/id = 1
+popup/item_2/text = "French"
+popup/item_2/id = 2
+popup/item_3/text = "German"
+popup/item_3/id = 3
+popup/item_4/text = "Japanese"
+popup/item_4/id = 4
+
+[node name="MicSection" type="PanelContainer" parent="MainMargin/MainVBox" unique_id=1295001627]
+layout_mode = 2
+
+[node name="MicMargin" type="MarginContainer" parent="MainMargin/MainVBox/MicSection" unique_id=659021080]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="MicVBox" type="VBoxContainer" parent="MainMargin/MainVBox/MicSection/MicMargin" unique_id=805531317]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="MicCenterContainer" type="CenterContainer" parent="MainMargin/MainVBox/MicSection/MicMargin/MicVBox" unique_id=1000503272]
+layout_mode = 2
+
+[node name="MicButton" type="Button" parent="MainMargin/MainVBox/MicSection/MicMargin/MicVBox/MicCenterContainer" unique_id=1503494439]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "🎙️"
+
+[node name="StatusLabel" type="Label" parent="MainMargin/MainVBox/MicSection/MicMargin/MicVBox" unique_id=752353673]
+layout_mode = 2
+text = "Tap microphone to start speaking"
+horizontal_alignment = 1
+
+[node name="ContentPanels" type="HBoxContainer" parent="MainMargin/MainVBox" unique_id=1811161905]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="RecognizedSpeechPanel" type="PanelContainer" parent="MainMargin/MainVBox/ContentPanels" unique_id=1863390517]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelMargin" type="MarginContainer" parent="MainMargin/MainVBox/ContentPanels/RecognizedSpeechPanel" unique_id=808766066]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PanelVBox" type="VBoxContainer" parent="MainMargin/MainVBox/ContentPanels/RecognizedSpeechPanel/PanelMargin" unique_id=163774481]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="MainMargin/MainVBox/ContentPanels/RecognizedSpeechPanel/PanelMargin/PanelVBox" unique_id=366946856]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Recognized Speech"
+
+[node name="RecognizedTextLabel" type="RichTextLabel" parent="MainMargin/MainVBox/ContentPanels/RecognizedSpeechPanel/PanelMargin/PanelVBox" unique_id=947726358]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[color=#888888]Speech input will appear here...[/color]"
+
+[node name="TranslatedTextPanel" type="PanelContainer" parent="MainMargin/MainVBox/ContentPanels" unique_id=1296299881]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelMargin" type="MarginContainer" parent="MainMargin/MainVBox/ContentPanels/TranslatedTextPanel" unique_id=1239584266]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PanelVBox" type="VBoxContainer" parent="MainMargin/MainVBox/ContentPanels/TranslatedTextPanel/PanelMargin" unique_id=423119848]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderHBox" type="HBoxContainer" parent="MainMargin/MainVBox/ContentPanels/TranslatedTextPanel/PanelMargin/PanelVBox" unique_id=587270505]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MainMargin/MainVBox/ContentPanels/TranslatedTextPanel/PanelMargin/PanelVBox/HeaderHBox" unique_id=978462866]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Translated Text"
+
+[node name="Spacer" type="Control" parent="MainMargin/MainVBox/ContentPanels/TranslatedTextPanel/PanelMargin/PanelVBox/HeaderHBox" unique_id=354240848]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayTranslationButton" type="Button" parent="MainMargin/MainVBox/ContentPanels/TranslatedTextPanel/PanelMargin/PanelVBox/HeaderHBox" unique_id=13749565]
+custom_minimum_size = Vector2(140, 32)
+layout_mode = 2
+text = "🔊 Play Audio"
+
+[node name="TranslatedTextLabel" type="RichTextLabel" parent="MainMargin/MainVBox/ContentPanels/TranslatedTextPanel/PanelMargin/PanelVBox" unique_id=273530353]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[color=#888888]Translation output will appear here...[/color]"

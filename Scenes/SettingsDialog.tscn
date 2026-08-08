@@ -1,0 +1,273 @@
+[gd_scene load_steps=2 format=3 uid="uid://settings_dialog_scene_uid"]
+
+[ext_resource type="Script" path="res://Scripts/SettingsDialog.gd" id="1_settings_dialog_script"]
+
+[node name="SettingsDialog" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings_dialog_script")
+
+[node name="OverlayBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(700, 520)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -260.0
+offset_right = 350.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderHBox" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HeaderHBox"]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+text = "⬅️ Back"
+
+[node name="Spacer" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HeaderHBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "⚙️ Settings"
+
+[node name="Spacer2" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContentVBox" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="ApiSection" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SectionLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/ApiSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "🔑 OpenAI API Credentials"
+
+[node name="ApiHBox" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/ApiSection"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ApiKeyLineEdit" type="LineEdit" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/ApiSection/ApiHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+secret = true
+placeholder_text = "Enter OpenAI API Key (sk-...)"
+
+[node name="ToggleVisibilityButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/ApiSection/ApiHBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+text = "👁️"
+
+[node name="SaveApiKeyButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/ApiSection/ApiHBox"]
+custom_minimum_size = Vector2(80, 36)
+layout_mode = 2
+text = "Save Key"
+
+[node name="ApiKeyStatusLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/ApiSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Status: OK"
+
+[node name="HSeparator1" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox"]
+layout_mode = 2
+
+[node name="AudioSection" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SectionLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AudioSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "🎙️ Audio Settings"
+
+[node name="MicDeviceHBox" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AudioSection"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AudioSection/MicDeviceHBox"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Microphone Device:"
+
+[node name="MicDeviceOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AudioSection/MicDeviceHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VolumeHBox" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AudioSection"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AudioSection/VolumeHBox"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Microphone Volume:"
+
+[node name="VolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AudioSection/VolumeHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+
+[node name="VolumeValLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AudioSection/VolumeHBox"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox"]
+layout_mode = 2
+
+[node name="AppearanceSection" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SectionLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AppearanceSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "🎨 Appearance"
+
+[node name="ThemeHBox" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AppearanceSection"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AppearanceSection/ThemeHBox"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Theme Mode:"
+
+[node name="ThemeOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AppearanceSection/ThemeHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 2
+popup/item_0/text = "Dark"
+popup/item_0/id = 0
+popup/item_1/text = "Light"
+popup/item_1/id = 1
+
+[node name="HSeparator3" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox"]
+layout_mode = 2
+
+[node name="LanguageSection" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SectionLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/LanguageSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "🌐 Language Defaults"
+
+[node name="SourceHBox" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/LanguageSection"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/LanguageSection/SourceHBox"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Default Source Lang:"
+
+[node name="DefaultSourceOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/LanguageSection/SourceHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+item_count = 6
+popup/item_0/text = "Auto Detect"
+popup/item_0/id = 0
+popup/item_1/text = "English (US)"
+popup/item_1/id = 1
+popup/item_2/text = "Spanish"
+popup/item_2/id = 2
+popup/item_3/text = "French"
+popup/item_3/id = 3
+popup/item_4/text = "German"
+popup/item_4/id = 4
+popup/item_5/text = "Japanese"
+popup/item_5/id = 5
+
+[node name="TargetHBox" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/LanguageSection"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/LanguageSection/TargetHBox"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Default Target Lang:"
+
+[node name="DefaultTargetOption" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/LanguageSection/TargetHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+item_count = 5
+popup/item_0/text = "Spanish"
+popup/item_0/id = 0
+popup/item_1/text = "English (US)"
+popup/item_1/id = 1
+popup/item_2/text = "French"
+popup/item_2/id = 2
+popup/item_3/text = "German"
+popup/item_3/id = 3
+popup/item_4/text = "Japanese"
+popup/item_4/id = 4
+
+[node name="HSeparator4" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox"]
+layout_mode = 2
+
+[node name="AboutSection" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SectionLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AboutSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "ℹ️ About"
+
+[node name="AppNameLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AboutSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "AI Interpreter"
+
+[node name="AppVersionLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AboutSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Version 1.0.0"
+
+[node name="AppDescLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ContentVBox/AboutSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Real-time AI voice interpreter powered by OpenAI Whisper, GPT translation, and TTS synthesis."
+autowrap_mode = 2
