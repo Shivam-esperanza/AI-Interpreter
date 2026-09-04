@@ -23,6 +23,7 @@ TranslationManager="*res://Scripts/TranslationManager.gd"
 SettingsManager="*res://Scripts/SettingsManager.gd"
 TTSManager="*res://Scripts/TTSManager.gd"
 HistoryManager="*res://Scripts/HistoryManager.gd"
+GeminiLive="*uid://p7m2neiw720p"
 
 [display]
 

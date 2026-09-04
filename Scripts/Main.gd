@@ -19,6 +19,7 @@ extends Control
 var _history_dialog: Control
 var _settings_dialog: Control
 
+
 func _ready() -> void:
 	# Initialize default UI status
 	status_label.text = "Ready"
@@ -69,7 +70,27 @@ func _ready() -> void:
 
 	# Apply initial user settings (theme, language defaults)
 	_apply_user_settings()
+	# connect to gemini 
+	
+	GeminiLive.setup_completed.connect(_on_gemini_setup_completed)
+	GeminiLive.connection_failed.connect(_on_gemini_connection_failed)
+	GeminiLive.connect_to_gemini()
+func _on_gemini_setup_completed() -> void:
+	print("================================")
+	print(" GEMINI LIVE SETUP SUCCESSFUL ")
+	print("================================")
 
+	status_label.text = "Gemini Connected"
+
+
+func _on_gemini_connection_failed(reason: String) -> void:
+	print("================================")
+	print(" GEMINI CONNECTION FAILED ")
+	print("Reason: ", reason)
+	print("================================")
+
+	status_label.text = "Gemini Connection Failed"
+	
 func _apply_user_settings() -> void:
 	if not SettingsManager:
 		return
@@ -234,7 +255,3 @@ func _on_tts_failed(error_msg: String) -> void:
 	status_label.text = "TTS Error: " + error_msg
 	play_translation_button.disabled = false
 	play_translation_button.text = "🔊 Play Audio"
-
-
-
-

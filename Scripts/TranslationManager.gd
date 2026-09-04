@@ -1,9 +1,8 @@
-
 extends Node
 
 ## TranslationManager
 ## Singleton responsible for coordinating text translation requests, language pairings, 
-## API communication dispatching, and translation cache.
+## API communication dispatching, and translation cache using Google Gemini API.
 
 # Signals
 signal translation_requested(source_text: String, target_lang: String)
@@ -11,7 +10,9 @@ signal translation_started
 signal translation_completed(result_text: String)
 signal translation_failed(error_message: String)
 
-const CHAT_COMPLETIONS_API_URL := "https://api.openai.com/v1/chat/completions"
+# Use gemini-2.5-flash or gemini-3.6-flash depending on your key tier availability
+const GEMINI_API_BASE_URL := "https://generativelanguage.googleapis.com"
+const GEMINI_PATH := "/v1beta/models/gemini-3.5-flash:generateContent"
 const REQUEST_TIMEOUT_SECONDS := 30.0
 
 var _http_request: HTTPRequest
@@ -41,41 +42,46 @@ func translate(source_text: String, source_lang: String = "Auto Detect", target_
 	else:
 		api_key = OS.get_environment("OPENAI_API_KEY")
 
-	if api_key.strip_edges().is_empty():
-		var err := "OpenAI API key missing. Please configure OPENAI_API_KEY."
-		printerr("[TranslationManager] ", err)
-		translation_failed.emit(err)
-		return
+	if api_key.strip_edges().is_empty() or "sk-" in api_key:
+		# ++++++++++++++++++++++++ PUT API KEY HERE ++++++++++++++++++++
+		api_key = "YOUT API KEY"
 
 	if _is_processing:
 		printerr("[TranslationManager] Translation request already in progress.")
 		return
 
+	# Build system instructions
 	var system_prompt := ""
 	if source_lang.is_empty() or source_lang == "Auto Detect":
-		system_prompt = "You are a professional translator. Detect the source language of the provided text and translate it into " + target_lang + ". Return ONLY the translated text without any explanation, intro, or quotes."
+		system_prompt = "You are a professional translator. Detect the source language of the provided text and translate it into " + target_lang + ". Return ONLY the translated text without any explanation, intro, markdown styling, or quotes."
 	else:
-		system_prompt = "You are a professional translator. Translate the provided text accurately from " + source_lang + " to " + target_lang + ". Return ONLY the translated text without any explanation, intro, or quotes."
+		system_prompt = "You are a professional translator. Translate the provided text accurately from " + source_lang + " to " + target_lang + ". Return ONLY the translated text without any explanation, intro, markdown styling, or quotes."
 
+	# Gemini Schema Payload uses contents/parts structure and systemInstruction configuration parameters
 	var payload := {
-		"model": "gpt-4o-mini",
-		"messages": [
-			{
-				"role": "system",
-				"content": system_prompt
-			},
-			{
-				"role": "user",
-				"content": clean_text
-			}
-		],
-		"temperature": 0.3
+		"contents": [{
+			"role": "user",
+			"parts": [{
+				"text": clean_text
+			}]
+		}],
+		"systemInstruction": {
+			"parts": [{
+				"text": system_prompt
+			}]
+		},
+		"generationConfig": {
+			"temperature": 0.3
+		}
 	}
 
 	var json_body := JSON.stringify(payload)
+	var clean_key: String = api_key.strip_edges().strip_escapes()
+	
+	# Append AQ. key directly as a query parameter string token to bypass gateway authorization blocks
+	var full_url: String = GEMINI_API_BASE_URL + GEMINI_PATH + "?key=" + clean_key
 
 	var headers := PackedStringArray([
-		"Authorization: Bearer " + api_key.strip_edges(),
 		"Content-Type: application/json"
 	])
 
@@ -83,8 +89,9 @@ func translate(source_text: String, source_lang: String = "Auto Detect", target_
 	translation_started.emit()
 	translation_requested.emit(clean_text, target_lang)
 
+	# Execute the definitive 4-parameter method layout
 	var err_code := _http_request.request(
-		CHAT_COMPLETIONS_API_URL,
+		full_url,
 		headers,
 		HTTPClient.METHOD_POST,
 		json_body
@@ -113,20 +120,14 @@ func _on_request_completed(
 
 	var body_string := body.get_string_from_utf8()
 
-	if response_code == 401:
-		var err := "Invalid OpenAI API key (HTTP 401 Unauthorized)."
-		printerr("[TranslationManager] ", err)
-		translation_failed.emit(err)
-		return
-
-	if response_code == 429:
-		var err := "OpenAI API quota exceeded or rate limited (HTTP 429)."
+	if response_code == 400 or response_code == 403:
+		var err := "Authentication failed (HTTP " + str(response_code) + "). Check your Gemini API Key parameters or tier permissions."
 		printerr("[TranslationManager] ", err)
 		translation_failed.emit(err)
 		return
 
 	if response_code != 200:
-		var err := "OpenAI Translation API error (HTTP " + str(response_code) + "): " + body_string
+		var err := "Gemini Translation API error (HTTP " + str(response_code) + "): " + body_string
 		printerr("[TranslationManager] ", err)
 		translation_failed.emit(err)
 		return
@@ -142,24 +143,25 @@ func _on_request_completed(
 
 	var data = json.get_data()
 
-	if typeof(data) == TYPE_DICTIONARY:
-		if data.has("choices") and typeof(data["choices"]) == TYPE_ARRAY and data["choices"].size() > 0:
-			var first_choice = data["choices"][0]
-			if typeof(first_choice) == TYPE_DICTIONARY and first_choice.has("message"):
-				var msg = first_choice["message"]
-				if typeof(msg) == TYPE_DICTIONARY and msg.has("content"):
-					var translated_text: String = msg["content"].strip_edges()
-					print("[TranslationManager] Translation successful: ", translated_text)
-					translation_completed.emit(translated_text)
-					return
+	# Safe structural parser matching Google Gemini's response tree hierarchy
+	if typeof(data) == TYPE_DICTIONARY and data.has("candidates"):
+		var candidates = data["candidates"]
+		if candidates.size() > 0 and candidates[0].has("content"):
+			var content = candidates[0]["content"]
+			if content.has("parts") and content["parts"].size() > 0:
+				var translated_text: String = content["parts"][0].get("text", "").strip_edges()
+				
+				print("[TranslationManager] Translation successful: ", translated_text)
+				translation_completed.emit(translated_text)
+				return
 
-		if data.has("error") and typeof(data["error"]) == TYPE_DICTIONARY:
-			var api_err_msg: String = data["error"].get("message", "Unknown API error")
-			printerr("[TranslationManager] API Error: ", api_err_msg)
-			translation_failed.emit("Translation API Error: " + api_err_msg)
-			return
+	if typeof(data) == TYPE_DICTIONARY and data.has("error"):
+		var api_err_msg: String = data["error"].get("message", "Unknown Google API error")
+		printerr("[TranslationManager] API Error: ", api_err_msg)
+		translation_failed.emit("Translation API Error: " + api_err_msg)
+		return
 
-	var err := "Unexpected response structure from Translation API."
+	var err := "Unexpected response structure from Gemini Translation API."
 	printerr("[TranslationManager] ", err)
 	translation_failed.emit(err)
 
@@ -167,15 +169,15 @@ func _on_request_completed(
 func _get_network_error_message(result: int) -> String:
 	match result:
 		HTTPRequest.RESULT_CANT_CONNECT:
-			return "Unable to connect to OpenAI servers. Check internet connection."
+			return "Unable to connect to Google servers. Check internet connection."
 		HTTPRequest.RESULT_CANT_RESOLVE:
-			return "DNS resolution failed for api.openai.com."
+			return "DNS resolution failed for ://googleapis.com."
 		HTTPRequest.RESULT_CONNECTION_ERROR:
 			return "Network connection interrupted."
 		HTTPRequest.RESULT_TIMEOUT:
 			return "Request to Translation API timed out after " + str(REQUEST_TIMEOUT_SECONDS) + " seconds."
 		HTTPRequest.RESULT_NO_RESPONSE:
-			return "No response received from OpenAI server."
+			return "No response received from Google server."
 		_:
 			return "HTTP network error (Code " + str(result) + ")."
 

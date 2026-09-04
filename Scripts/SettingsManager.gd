@@ -10,9 +10,11 @@ signal settings_saved
 signal settings_loaded
 
 const SETTINGS_PATH := "user://settings.cfg"
+const GEMINI_API_KEY_NAME = "gemini_api_key"
 
 var _config := ConfigFile.new()
 
+var _gemini_api_key: String = ""
 var _openai_api_key: String = ""
 var _mic_device: String = "Default"
 var _mic_volume: float = 100.0
@@ -23,6 +25,13 @@ var _default_target_lang: String = "Spanish"
 
 func _ready() -> void:
 	load_settings()
+	
+	var gemini_key : = get_gemini_api_key()
+	
+	if gemini_key.is_empty():
+		print("key not found")
+	else:
+		print("key found")
 
 
 ## Loads persistent settings from configuration file and environment fallback.
@@ -30,6 +39,8 @@ func load_settings() -> void:
 	var err := _config.load(SETTINGS_PATH)
 	if err == OK:
 		_openai_api_key = _config.get_value("api", "openai_api_key", "")
+		_gemini_api_key = _config.get_value("api", "Translator", "")
+
 		_mic_device = _config.get_value("audio", "mic_device", "Default")
 		_mic_volume = float(_config.get_value("audio", "mic_volume", 100.0))
 		_theme_mode = _config.get_value("appearance", "theme_mode", "Dark")
@@ -39,6 +50,8 @@ func load_settings() -> void:
 	# Fallback to system environment variable if key is empty in settings file
 	if _openai_api_key.is_empty():
 		_openai_api_key = OS.get_environment("OPENAI_API_KEY")
+	if _gemini_api_key.is_empty():
+		_gemini_api_key = OS.get_environment("GEMINI_API_KEY")
 
 	_apply_audio_settings()
 	settings_loaded.emit()
@@ -47,6 +60,7 @@ func load_settings() -> void:
 ## Persists settings to user config file.
 func save_settings() -> void:
 	_config.set_value("api", "openai_api_key", _openai_api_key)
+	_config.set_value("api", GEMINI_API_KEY_NAME, _gemini_api_key)
 	_config.set_value("audio", "mic_device", _mic_device)
 	_config.set_value("audio", "mic_volume", _mic_volume)
 	_config.set_value("appearance", "theme_mode", _theme_mode)
@@ -73,6 +87,19 @@ func set_openai_api_key(key: String) -> void:
 	_openai_api_key = key
 	save_settings()
 	settings_changed.emit("openai_api_key", key)
+
+## Retrieves stored Gemini API key.
+func get_gemini_api_key() -> String:
+	if _gemini_api_key.is_empty():
+		_gemini_api_key = OS.get_environment("GEMINI_API_KEY")
+	return _gemini_api_key
+
+
+## Sets and persists Gemini API key.
+func set_gemini_api_key(key: String) -> void:
+	_gemini_api_key = key
+	save_settings()
+	settings_changed.emit("gemini_api_key", key)
 
 
 ## Microphone input device getter and setter
